@@ -124,10 +124,9 @@ export default function HomeScreen() {
             }}
             onSwipedRight={(cardIndex) => {
               saveFavorite(movies[cardIndex]);
-              setMovies((prev) => prev.filter((_, i) => i !== cardIndex));
             }}
             onSwipedLeft={(cardIndex) => {
-              setMovies((prev) => prev.filter((_, i) => i !== cardIndex));
+              // ничего не делаем, карточка уходит сама
             }}
             cardIndex={0}
             backgroundColor={'#f0f0f0'}
@@ -143,13 +142,21 @@ export default function HomeScreen() {
         <View style={styles.buttonsRow}>
           <TouchableOpacity 
             style={[styles.button, styles.buttonNo]} 
-            onPress={() => swiperRef.current?.swipeLeft()}
+            onPress={() => {
+              if (swiperRef.current) {
+                swiperRef.current.swipeLeft();
+              }
+            }}
           >
             <Text style={styles.buttonText}>❌</Text>
           </TouchableOpacity>
           <TouchableOpacity 
             style={[styles.button, styles.buttonYes]} 
-            onPress={() => swiperRef.current?.swipeRight()}
+            onPress={() => {
+              if (swiperRef.current) {
+                swiperRef.current.swipeRight();
+              }
+            }}
           >
             <Text style={styles.buttonText}>❤️</Text>
           </TouchableOpacity>
@@ -207,7 +214,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cardWrapper: {
-    width: Math.min(width * 0.85, 400), // <-- Ограничиваем ширину (макс 400px), чтобы на вебе не растягивало
+    width: Math.min(width * 0.85, 400),
     height: height * 0.7,
     backgroundColor: '#000',
     borderRadius: 20,
@@ -224,7 +231,7 @@ const styles = StyleSheet.create({
   },
   imageStyle: {
     borderRadius: 20,
-    resizeMode: 'cover', // <-- Заполняет карточку, обрезая края
+    resizeMode: 'cover',
   },
   gradientOverlay: {
     backgroundColor: 'rgba(0,0,0,0.65)',
