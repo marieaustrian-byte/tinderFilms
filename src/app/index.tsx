@@ -88,7 +88,7 @@ export default function HomeScreen() {
 
         <TouchableOpacity 
           style={styles.refreshButton} 
-          onPress={() => fetchMovies()}
+          onPress={() => router.replace('/')}
         >
           <Text style={styles.refreshText}>🔄 Обновить</Text>
         </TouchableOpacity>
