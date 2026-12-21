@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, Dimensions, ImageBackground, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Swiper from 'react-native-deck-swiper';
 
@@ -11,8 +11,6 @@ export default function HomeScreen() {
   const [movies, setMovies] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [favorites, setFavorites] = useState<any[]>([]);
-  const [swiperKey, setSwiperKey] = useState(0);
-  const swiperRef = useRef<any>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -45,8 +43,7 @@ export default function HomeScreen() {
 
   const fetchMovies = async () => {
     setLoading(true);
-    setMovies([]);
-    setSwiperKey((prev) => prev + 1);
+    setMovies([]); // размонтируем свайпер
     try {
       const randomPage = Math.floor(Math.random() * 5) + 1;
       const response = await fetch(
@@ -107,8 +104,6 @@ export default function HomeScreen() {
           </View>
         ) : (
           <Swiper
-            key={swiperKey}
-            ref={swiperRef}
             cards={movies}
             renderCard={(card) => {
               if (!card) return null;
