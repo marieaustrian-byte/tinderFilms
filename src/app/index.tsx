@@ -11,6 +11,7 @@ export default function HomeScreen() {
   const [movies, setMovies] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [favorites, setFavorites] = useState<any[]>([]);
+  const [swiperKey, setSwiperKey] = useState(0);
   const swiperRef = useRef<any>(null);
   const router = useRouter();
 
@@ -44,6 +45,8 @@ export default function HomeScreen() {
 
   const fetchMovies = async () => {
     setLoading(true);
+    setMovies([]);
+    setSwiperKey((prev) => prev + 1);
     try {
       const randomPage = Math.floor(Math.random() * 5) + 1;
       const response = await fetch(
@@ -104,6 +107,7 @@ export default function HomeScreen() {
           </View>
         ) : (
           <Swiper
+            key={swiperKey}
             ref={swiperRef}
             cards={movies}
             renderCard={(card) => {
@@ -125,41 +129,22 @@ export default function HomeScreen() {
             onSwipedRight={(cardIndex) => {
               saveFavorite(movies[cardIndex]);
             }}
-            onSwipedLeft={(cardIndex) => {
-              // ничего не делаем, карточка уходит сама
-            }}
+            onSwipedLeft={(cardIndex) => {}}
             cardIndex={0}
             backgroundColor={'#f0f0f0'}
             stackSize={3}
             verticalSwipe={false}
             cardVerticalMargin={0}
             cardHorizontalMargin={20}
+            onSwipedAll={() => setMovies([])}
           />
         )}
       </View>
 
       {movies.length > 0 && (
-        <View style={styles.buttonsRow}>
-          <TouchableOpacity 
-            style={[styles.button, styles.buttonNo]} 
-            onPress={() => {
-              if (swiperRef.current) {
-                swiperRef.current.swipeLeft();
-              }
-            }}
-          >
-            <Text style={styles.buttonText}>❌</Text>
-          </TouchableOpacity>
-          <TouchableOpacity 
-            style={[styles.button, styles.buttonYes]} 
-            onPress={() => {
-              if (swiperRef.current) {
-                swiperRef.current.swipeRight();
-              }
-            }}
-          >
-            <Text style={styles.buttonText}>❤️</Text>
-          </TouchableOpacity>
+        <View style={styles.hintsRow}>
+          <Text style={styles.hintLeft}>← Не хочу</Text>
+          <Text style={styles.hintRight}>Хочу →</Text>
         </View>
       )}
     </View>
@@ -260,34 +245,22 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 18,
   },
-  buttonsRow: {
+  hintsRow: {
     flexDirection: 'row',
-    justifyContent: 'space-around',
-    width: '60%',
+    justifyContent: 'space-between',
+    width: '80%',
     marginBottom: 30,
-    marginTop: 10,
-    alignSelf: 'center',
+    marginTop: 5,
   },
-  button: {
-    width: 70,
-    height: 70,
-    borderRadius: 35,
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 5,
-    elevation: 5,
+  hintLeft: {
+    fontSize: 16,
+    color: '#ff4444',
+    fontWeight: 'bold',
   },
-  buttonNo: {
-    backgroundColor: '#ff4444',
-  },
-  buttonYes: {
-    backgroundColor: '#44cc44',
-  },
-  buttonText: {
-    fontSize: 30,
+  hintRight: {
+    fontSize: 16,
+    color: '#44aa44',
+    fontWeight: 'bold',
   },
   emptyText: {
     fontSize: 20,
